@@ -50,6 +50,8 @@ php artisan serve
 
 L’application est alors disponible sur [http://localhost:8000](http://localhost:8000).
 
+La page d’accueil publique (`/`) présente la plateforme avant connexion. Les espaces authentifiés restent accessibles via `/login`.
+
 Les seeders peuvent aussi être lancés un par un :
 
 ```bash
@@ -70,6 +72,8 @@ Mot de passe commun : `password`
 | Parent      | parent@ma-orientation.ci     | —                |
 
 La connexion accepte l’email ou le matricule.
+
+Après `git pull` et `npm run build`, ouvre `/` pour la landing page, puis `/login` pour tester les 4 rôles de démonstration.
 
 ## Modules
 

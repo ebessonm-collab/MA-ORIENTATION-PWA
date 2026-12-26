@@ -15,7 +15,24 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Inter', 'Figtree', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                navy: {
+                    DEFAULT: '#142B4A',
+                    800: '#142B4A',
+                    900: '#0E1F36',
+                },
+                brand: {
+                    DEFAULT: '#2563EB',
+                    600: '#2563EB',
+                    700: '#2C59CB',
+                },
+                canvas: '#F5F7FB',
+                mint: '#E5F8F7',
+            },
+            boxShadow: {
+                card: '0 1px 2px 0 rgb(15 23 42 / 0.04)',
             },
         },
     },

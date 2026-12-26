@@ -13,6 +13,24 @@ class Login extends Component
     public $password = '';
     public $remember = false;
 
+    public function fillDemo(string $role): void
+    {
+        $accounts = [
+            'eleve' => 'eleve@ma-orientation.ci',
+            'parent' => 'parent@ma-orientation.ci',
+            'conseiller' => 'conseiller@ma-orientation.ci',
+            'admin' => 'admin@ma-orientation.ci',
+        ];
+
+        if (! isset($accounts[$role])) {
+            return;
+        }
+
+        $this->identifier = $accounts[$role];
+        $this->password = 'password';
+        $this->resetErrorBag();
+    }
+
     public function login()
     {
         $this->validate([
@@ -38,6 +56,6 @@ class Login extends Component
 
     public function render()
     {
-        return view('livewire.auth.login');
+        return view('livewire.auth.login')->layout('layouts.guest');
     }
 }

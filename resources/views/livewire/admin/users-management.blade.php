@@ -1,25 +1,26 @@
-<div class="max-w-6xl mx-auto p-6">
-    <h1 class="text-2xl font-bold mb-6">Gestion des utilisateurs</h1>
+<div class="page-wrap">
+    <div class="mb-6">
+        <h1 class="page-title">Gestion des utilisateurs</h1>
+        <p class="page-subtitle">Consultez les comptes et leurs rôles.</p>
+    </div>
 
-    <div class="bg-white rounded-xl shadow overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50">
+    <div class="card overflow-hidden">
+        <table class="table-clean">
+            <thead>
                 <tr>
-                    <th class="px-4 py-3 text-left">Nom</th>
-                    <th class="px-4 py-3 text-left">Email</th>
-                    <th class="px-4 py-3 text-left">Rôles</th>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Rôles</th>
                 </tr>
             </thead>
-            <tbody class="divide-y">
+            <tbody class="divide-y divide-slate-100">
                 @foreach($users as $user)
                     <tr>
-                        <td class="px-4 py-3">{{ $user->name }}</td>
-                        <td class="px-4 py-3">{{ $user->email }}</td>
-                        <td class="px-4 py-3">
+                        <td class="font-medium text-navy">{{ $user->name }}</td>
+                        <td>{{ $user->email }}</td>
+                        <td>
                             @foreach($user->roles as $role)
-                                <span class="inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mr-1">
-                                    {{ $role->name }}
-                                </span>
+                                <span class="badge-info mr-1">{{ $role->name }}</span>
                             @endforeach
                         </td>
                     </tr>

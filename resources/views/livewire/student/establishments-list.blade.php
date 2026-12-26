@@ -1,9 +1,12 @@
-<div class="max-w-5xl mx-auto p-6">
-    <h1 class="text-2xl font-bold mb-6">Établissements & Filières en Côte d'Ivoire</h1>
+<div class="page-wrap">
+    <div class="mb-6">
+        <h1 class="page-title">Établissements & Filières en Côte d'Ivoire</h1>
+        <p class="page-subtitle">Recherche un établissement et consulte les filières proposées.</p>
+    </div>
 
-    <div class="flex gap-4 mb-6">
-        <input type="text" wire:model.live="search" placeholder="Rechercher un établissement..." class="flex-1 rounded border-gray-300">
-        <select wire:model.live="city" class="rounded border-gray-300">
+    <div class="flex flex-col sm:flex-row gap-4 mb-6">
+        <input type="text" wire:model.live="search" placeholder="Rechercher un établissement..." class="flex-1">
+        <select wire:model.live="city" class="sm:w-56">
             <option value="">Toutes les villes</option>
             @foreach($cities as $c)
                 <option value="{{ $c }}">{{ $c }}</option>
@@ -11,20 +14,22 @@
         </select>
     </div>
 
-    <div class="space-y-6">
-        @foreach($establishments as $est)
-            <div class="bg-white rounded-xl shadow p-5">
-                <h2 class="text-xl font-semibold">{{ $est->name }}</h2>
-                <p class="text-sm text-gray-500">{{ $est->city }} — {{ $est->type }}</p>
+    <div class="space-y-4">
+        @forelse($establishments as $est)
+            <div class="card p-5">
+                <h2 class="text-xl font-semibold text-navy">{{ $est->name }}</h2>
+                <p class="text-sm text-slate-500">{{ $est->city }} — {{ $est->type }}</p>
                 <div class="mt-3 space-y-2">
                     @foreach($est->programs as $prog)
-                        <div class="flex justify-between text-sm border-t pt-2">
+                        <div class="flex justify-between text-sm border-t border-slate-100 pt-2">
                             <span>{{ $prog->name }} ({{ $prog->level }})</span>
-                            <span class="text-gray-600">Moy. min. {{ $prog->min_average ?? '—' }}</span>
+                            <span class="text-slate-500">Moy. min. {{ $prog->min_average ?? '—' }}</span>
                         </div>
                     @endforeach
                 </div>
             </div>
-        @endforeach
+        @empty
+            <div class="card p-8 text-center text-slate-500">Aucun établissement trouvé.</div>
+        @endforelse
     </div>
 </div>

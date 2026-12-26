@@ -1,62 +1,61 @@
-<div class="max-w-4xl mx-auto p-6">
-    <h1 class="text-2xl font-bold mb-6">Mon CAP PARCOURS</h1>
+<div class="page-wrap">
+    <div class="mb-6">
+        <p class="text-xs font-semibold tracking-[0.18em] text-teal-700 uppercase">Passeport de compétences</p>
+        <h1 class="page-title">Mon CAP PARCOURS</h1>
+        <p class="page-subtitle">Ajoute tes expériences et fais-les valider par ton conseiller.</p>
+    </div>
 
     @if (session()->has('success'))
-        <div class="mb-4 p-4 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
+        <div class="flash-success">{{ session('success') }}</div>
     @endif
 
-    <div class="bg-white rounded-xl shadow p-6 mb-8">
-        <h2 class="text-lg font-semibold mb-4">Ajouter une expérience</h2>
+    <div class="card p-6 mb-8">
+        <h2 class="text-lg font-semibold text-navy mb-4">Ajouter une expérience</h2>
         <form wire:submit.prevent="save" class="space-y-4">
-            <input type="text" wire:model="title" placeholder="Titre de l'expérience"
-                   class="w-full rounded border-gray-300">
-            <textarea wire:model="description" placeholder="Description" rows="3"
-                      class="w-full rounded border-gray-300"></textarea>
-            <select wire:model="type" class="w-full rounded border-gray-300">
+            <input type="text" wire:model="title" placeholder="Titre de l'expérience" class="w-full">
+            <textarea wire:model="description" placeholder="Description" rows="3" class="w-full"></textarea>
+            <select wire:model="type" class="w-full">
                 <option value="scolaire">Scolaire</option>
                 <option value="extra">Extra-scolaire</option>
                 <option value="stage">Stage</option>
                 <option value="projet">Projet</option>
             </select>
             <div>
-                <label class="block text-sm font-medium mb-2">Compétences mobilisées</label>
+                <label class="block text-sm font-medium text-navy mb-2">Compétences mobilisées</label>
                 <div class="grid grid-cols-2 gap-2">
                     @foreach($skills as $skill)
-                        <label class="flex items-center gap-2">
-                            <input type="checkbox" wire:model="selectedSkills" value="{{ $skill->id }}">
+                        <label class="flex items-center gap-2 text-sm text-slate-600">
+                            <input type="checkbox" wire:model="selectedSkills" value="{{ $skill->id }}" class="rounded border-slate-300 text-brand">
                             {{ $skill->name }}
                         </label>
                     @endforeach
                 </div>
             </div>
-            <button type="submit" class="px-6 py-2 bg-green-600 text-white rounded hover:bg-green-700">
-                Ajouter
-            </button>
+            <button type="submit" class="btn-success">Ajouter</button>
         </form>
     </div>
 
     <div class="space-y-4">
-        @foreach($experiences as $exp)
-            <div class="bg-white rounded-xl shadow p-5">
-                <div class="flex justify-between">
-                    <h3 class="font-semibold text-lg">{{ $exp->title }}</h3>
-                    <span class="text-sm px-3 py-1 rounded-full
-                        @if($exp->status === 'validated') bg-green-100 text-green-800
-                        @elseif($exp->status === 'rejected') bg-red-100 text-red-800
-                        @else bg-yellow-100 text-yellow-800 @endif">
-                        {{ ucfirst($exp->status) }}
+        @forelse($experiences as $exp)
+            <div class="card p-5">
+                <div class="flex justify-between gap-3">
+                    <h3 class="font-semibold text-lg text-navy">{{ $exp->title }}</h3>
+                    <span class="{{ $exp->status === 'validated' ? 'badge-success' : ($exp->status === 'rejected' ? 'badge-danger' : 'badge-warning') }}">
+                        {{ $exp->status === 'validated' ? 'Validée' : ($exp->status === 'rejected' ? 'Rejetée' : 'En attente') }}
                     </span>
                 </div>
-                <p class="text-gray-600 mt-2">{{ $exp->description }}</p>
+                <p class="text-slate-600 mt-2">{{ $exp->description }}</p>
                 <div class="mt-3 flex flex-wrap gap-2">
                     @foreach($exp->skills as $skill)
-                        <span class="text-xs bg-gray-100 px-2 py-1 rounded">{{ $skill->name }}</span>
+                        <span class="badge bg-slate-100 text-slate-700">{{ $skill->name }}</span>
                     @endforeach
                 </div>
                 @if($exp->counselor_comment)
                     <p class="mt-3 text-sm text-blue-700"><strong>Commentaire conseiller :</strong> {{ $exp->counselor_comment }}</p>
                 @endif
             </div>
-        @endforeach
+        @empty
+            <div class="card p-8 text-center text-slate-500">Aucune expérience pour le moment.</div>
+        @endforelse
     </div>
 </div>

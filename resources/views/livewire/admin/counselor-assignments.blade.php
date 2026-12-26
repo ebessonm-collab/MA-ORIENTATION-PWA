@@ -1,16 +1,19 @@
-<div class="max-w-6xl mx-auto p-6">
-    <h1 class="text-2xl font-bold mb-6">Affectation des conseillers</h1>
+<div class="page-wrap">
+    <div class="mb-6">
+        <h1 class="page-title">Affectation des conseillers</h1>
+        <p class="page-subtitle">Associez un conseiller à un élève pour le suivi CAP PARCOURS.</p>
+    </div>
 
     @if (session()->has('success'))
-        <div class="mb-4 p-4 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
+        <div class="flash-success">{{ session('success') }}</div>
     @endif
 
-    <div class="bg-white rounded-xl shadow p-6 mb-8">
-        <h2 class="font-semibold mb-4">Nouvelle affectation</h2>
+    <div class="card p-6 mb-8">
+        <h2 class="font-semibold text-navy mb-4">Nouvelle affectation</h2>
         <form wire:submit.prevent="assign" class="flex flex-wrap gap-4 items-end">
             <div>
-                <label class="block text-sm mb-1">Conseiller</label>
-                <select wire:model="counselorId" class="rounded border-gray-300" required>
+                <label class="block text-sm mb-1 text-navy">Conseiller</label>
+                <select wire:model="counselorId" required>
                     <option value="">Choisir</option>
                     @foreach($counselors as $c)
                         <option value="{{ $c->id }}">{{ $c->name }}</option>
@@ -18,38 +21,39 @@
                 </select>
             </div>
             <div>
-                <label class="block text-sm mb-1">Élève</label>
-                <select wire:model="studentId" class="rounded border-gray-300" required>
+                <label class="block text-sm mb-1 text-navy">Élève</label>
+                <select wire:model="studentId" required>
                     <option value="">Choisir</option>
                     @foreach($students as $s)
                         <option value="{{ $s->id }}">{{ $s->name }} ({{ $s->matricule ?? 'sans matricule' }})</option>
                     @endforeach
                 </select>
             </div>
-            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded">Affecter</button>
+            <button type="submit" class="btn-primary">Affecter</button>
         </form>
     </div>
 
-    <div class="bg-white rounded-xl shadow overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50">
+    <div class="card overflow-hidden">
+        <table class="table-clean">
+            <thead>
                 <tr>
-                    <th class="px-4 py-3 text-left">Conseiller</th>
-                    <th class="px-4 py-3 text-left">Élève</th>
-                    <th class="px-4 py-3 text-left">Statut</th>
-                    <th class="px-4 py-3 text-left">Actions</th>
+                    <th>Conseiller</th>
+                    <th>Élève</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
-            <tbody class="divide-y">
+            <tbody class="divide-y divide-slate-100">
                 @foreach($assignments as $a)
                     <tr>
-                        <td class="px-4 py-3">{{ $a->counselor_name }}</td>
-                        <td class="px-4 py-3">{{ $a->student_name }} <span class="text-xs text-gray-500">({{ $a->matricule }})</span></td>
-                        <td class="px-4 py-3">{{ $a->status }}</td>
-                        <td class="px-4 py-3">
+                        <td>{{ $a->counselor_name }}</td>
+                        <td>{{ $a->student_name }} <span class="text-xs text-slate-400">({{ $a->matricule }})</span></td>
+                        <td>
+                            <span class="{{ $a->status === 'active' ? 'badge-success' : 'badge bg-slate-100 text-slate-600' }}">{{ $a->status }}</span>
+                        </td>
+                        <td>
                             @if($a->status === 'active')
-                                <button wire:click="endAssignment({{ $a->counselor_id }}, {{ $a->student_id }})"
-                                        class="text-red-600 text-xs">Terminer</button>
+                                <button wire:click="endAssignment({{ $a->counselor_id }}, {{ $a->student_id }})" class="text-rose-600 text-xs">Terminer</button>
                             @endif
                         </td>
                     </tr>

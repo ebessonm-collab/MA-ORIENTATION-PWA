@@ -1,9 +1,11 @@
-const CACHE_NAME = 'ma-orientation-v1';
+const CACHE_NAME = 'ma-orientation-v2';
 const urlsToCache = [
   '/',
   '/login',
   '/register',
-  '/offline.html'
+  '/offline.html',
+  '/images/hero-abidjan.svg',
+  '/images/hero-student-parcours.svg'
 ];
 
 self.addEventListener('install', event => {
