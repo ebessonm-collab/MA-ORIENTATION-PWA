@@ -59,6 +59,7 @@ php artisan db:seed --class=AcademicStructureSeeder
 php artisan db:seed --class=DemoDataSeeder
 php artisan db:seed --class=GamificationAndLocalDataSeeder
 php artisan db:seed --class=CoteIvoireCatalogSeeder
+php artisan db:seed --class=RoleSpacesSeeder
 ```
 
 ## Comptes de démonstration
@@ -71,6 +72,7 @@ Mot de passe commun : `password`
 | Conseiller  | conseiller@ma-orientation.ci | —                |
 | Élève       | eleve@ma-orientation.ci      | 2024-ABJ-12345   |
 | Parent      | parent@ma-orientation.ci     | —                |
+| Élève (2)   | awa.kone@ma-orientation.ci   | 2024-ABJ-67890   |
 
 La connexion accepte l’email ou le matricule.
 
@@ -90,9 +92,9 @@ Les seeders sont idempotents : `php artisan db:seed` peut être relancé sans du
 
 - **Élève** : tableau de bord, saisie des résultats avec coefficients MENA (3ème → Terminale, séries A1/A2/C/D), CAP PARCOURS, progression, recommandations, quiz, établissements, ressources
 - **Catalogue Côte d’Ivoire** : universités publiques, grandes écoles, établissements privés reconnus, formations, métiers et opportunités d’orientation (concours, bourses, salons)
-- **Parent** : consultation des bulletins de l’enfant lié et alertes
-- **Conseiller** : validation / rejet des expériences CAP PARCOURS des élèves affectés
-- **Admin** : utilisateurs, ressources, liaisons parent–élève, affectations conseillers, journal d’audit
+- **Parent** : tableau de bord de suivi familial (choix de l’enfant, progression, projet d’avenir, conseils du conseiller) et alertes filtrables
+- **Conseiller** : tableau de bord, dossiers élèves, séances d’orientation, vérification des expériences CAP PARCOURS
+- **Admin** : tableau de bord, utilisateurs, établissements, formations, métiers, ressources, liaisons parents-élèves, affectations conseillers, journal d’audit
 
 ## Stack
 

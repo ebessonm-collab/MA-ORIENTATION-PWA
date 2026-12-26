@@ -161,6 +161,14 @@ class AddAcademicResults extends Component
             }
         }
 
+        foreach (Auth::user()->parents()->wherePivot('status', 'validee')->get() as $parent) {
+            $parent->notify(new \App\Notifications\ParentAlert(
+                'Nouveau bulletin disponible',
+                Auth::user()->name.' a enregistré un bulletin (trimestre '.$this->trimester.').',
+                'info'
+            ));
+        }
+
         session()->flash('success', 'Résultats enregistrés avec succès ! Moyenne : ' . ($this->average ?? '—') . '/20');
     }
 

@@ -1,4 +1,4 @@
-<div class="page-wrap">
+<div class="page-wrap space-y-6">
     <x-photo-banner
         image="images/auth-campus.webp"
         alt="Campus scolaire suivi par l'administration"
@@ -6,6 +6,16 @@
         title="Journal d’audit"
         subtitle="Historique des actions sensibles de la plateforme."
     />
+
+    <div class="grid sm:grid-cols-2 gap-3">
+        <input type="search" wire:model.live.debounce.300ms="search" placeholder="Rechercher une action ou un utilisateur" class="w-full">
+        <select wire:model.live="actionFilter">
+            <option value="">Toutes les actions</option>
+            @foreach($actions as $action)
+                <option value="{{ $action }}">{{ $action }}</option>
+            @endforeach
+        </select>
+    </div>
 
     <div class="card overflow-x-auto">
         <table class="table-clean">
@@ -30,5 +40,6 @@
                 @endforelse
             </tbody>
         </table>
+        <div class="p-4">{{ $logs->links() }}</div>
     </div>
 </div>

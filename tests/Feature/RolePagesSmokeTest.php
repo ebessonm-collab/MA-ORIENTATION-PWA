@@ -50,8 +50,12 @@ class RolePagesSmokeTest extends TestCase
 
         $this->actingAs($user);
 
-        $this->get('/dashboard')->assertRedirect('/conseiller/validation');
+        $this->get('/dashboard')->assertRedirect('/conseiller');
+        $this->get('/conseiller')->assertOk()->assertSee('Tableau de bord Conseiller', false);
+        $this->get('/conseiller/eleves')->assertOk()->assertSee('Mes élèves', false);
+        $this->get('/conseiller/seances')->assertOk()->assertSee('Séances d\'orientation', false);
         $this->get('/conseiller/validation')->assertOk()->assertSee('Validation des expériences CAP PARCOURS', false);
+        $this->get('/conseiller/validations')->assertOk();
     }
 
     public function test_admin_pages_are_reachable(): void
@@ -61,10 +65,14 @@ class RolePagesSmokeTest extends TestCase
 
         $this->actingAs($user);
 
-        $this->get('/dashboard')->assertRedirect('/admin/utilisateurs');
+        $this->get('/dashboard')->assertRedirect('/admin');
 
         foreach ([
+            '/admin',
             '/admin/utilisateurs',
+            '/admin/etablissements',
+            '/admin/formations',
+            '/admin/metiers',
             '/admin/ressources',
             '/admin/liaisons-parents',
             '/admin/affectations',
@@ -73,6 +81,7 @@ class RolePagesSmokeTest extends TestCase
             $this->get($uri)->assertOk();
         }
 
+        $this->get('/admin')->assertSee('Tableau de bord Administrateur', false);
         $this->get('/admin/utilisateurs')->assertSee('Gestion des utilisateurs', false);
     }
 
@@ -85,6 +94,6 @@ class RolePagesSmokeTest extends TestCase
 
         $this->get('/dashboard')->assertRedirect('/parent');
         $this->get('/parent')->assertOk()->assertSee('Espace Parent', false);
-        $this->get('/parent/alertes')->assertOk();
+        $this->get('/parent/alertes')->assertOk()->assertSee('Alertes', false);
     }
 }

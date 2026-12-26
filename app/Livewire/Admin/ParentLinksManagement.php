@@ -11,6 +11,10 @@ class ParentLinksManagement extends Component
 {
     public $comment = '';
 
+    public $search = '';
+
+    public $statusFilter = '';
+
     public function validateLink($parentId, $studentId)
     {
         DB::table('parent_student_links')
@@ -64,6 +68,16 @@ class ParentLinksManagement extends Component
                 'students.name as student_name',
                 'students.matricule as student_matricule'
             )
+            ->when($this->search, function ($query) {
+                $search = '%'.$this->search.'%';
+                $query->where(function ($inner) use ($search) {
+                    $inner->where('parents.name', 'like', $search)
+                        ->orWhere('parents.email', 'like', $search)
+                        ->orWhere('students.name', 'like', $search)
+                        ->orWhere('students.matricule', 'like', $search);
+                });
+            })
+            ->when($this->statusFilter, fn ($query) => $query->where('parent_student_links.status', $this->statusFilter))
             ->orderBy('parent_student_links.created_at', 'desc')
             ->get();
 

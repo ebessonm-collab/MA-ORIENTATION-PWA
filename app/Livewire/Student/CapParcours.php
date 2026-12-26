@@ -49,7 +49,8 @@ class CapParcours extends Component
         foreach (Auth::user()->parents()->wherePivot('status', 'validee')->get() as $parent) {
             $parent->notify(new ParentAlert(
                 'Nouvelle expérience CAP PARCOURS',
-                Auth::user()->name . ' a ajouté une expérience : ' . $this->title
+                Auth::user()->name . ' a ajouté une expérience : ' . $this->title,
+                'experience'
             ));
         }
 

@@ -1,14 +1,23 @@
 <?php
 
 use App\Livewire\Admin\AuditLogsViewer;
+use App\Livewire\Admin\CareersManagement;
 use App\Livewire\Admin\CounselorAssignments;
+use App\Livewire\Admin\Dashboard as AdminDashboard;
+use App\Livewire\Admin\EstablishmentsManagement;
+use App\Livewire\Admin\FormationsManagement;
 use App\Livewire\Admin\ParentLinksManagement;
 use App\Livewire\Admin\ResourcesManagement;
 use App\Livewire\Admin\UsersManagement;
 use App\Livewire\Auth\ForgotPassword;
 use App\Livewire\Auth\Login;
 use App\Livewire\Auth\Register;
+use App\Livewire\Counselor\Dashboard as CounselorDashboard;
+use App\Livewire\Counselor\OrientationSessions;
+use App\Livewire\Counselor\StudentDossier;
+use App\Livewire\Counselor\StudentsList;
 use App\Livewire\Counselor\ValidationExperiences;
+use App\Livewire\Parent\Dashboard as ParentDashboard;
 use App\Livewire\Parent\Notifications;
 use App\Livewire\Student\AddAcademicResults;
 use App\Livewire\Student\CapParcours;
@@ -43,10 +52,10 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', function () {
         $user = auth()->user();
         if ($user->hasRole('admin')) {
-            return redirect()->route('admin.users');
+            return redirect()->route('admin.dashboard');
         }
         if ($user->hasRole('conseiller')) {
-            return redirect()->route('counselor.validation');
+            return redirect()->route('counselor.dashboard');
         }
         if ($user->hasRole('parent')) {
             return redirect()->route('parent.dashboard');
@@ -69,12 +78,21 @@ Route::middleware(['auth'])->group(function () {
 
     // Conseiller
     Route::middleware('role:conseiller')->group(function () {
+        Route::get('/conseiller', CounselorDashboard::class)->name('counselor.dashboard');
+        Route::get('/conseiller/eleves', StudentsList::class)->name('counselor.students');
+        Route::get('/conseiller/eleves/{student}', StudentDossier::class)->name('counselor.student');
+        Route::get('/conseiller/seances', OrientationSessions::class)->name('counselor.sessions');
         Route::get('/conseiller/validation', ValidationExperiences::class)->name('counselor.validation');
+        Route::get('/conseiller/validations', ValidationExperiences::class)->name('counselor.validations');
     });
 
     // Admin
     Route::middleware('role:admin')->group(function () {
+        Route::get('/admin', AdminDashboard::class)->name('admin.dashboard');
         Route::get('/admin/utilisateurs', UsersManagement::class)->name('admin.users');
+        Route::get('/admin/etablissements', EstablishmentsManagement::class)->name('admin.establishments');
+        Route::get('/admin/formations', FormationsManagement::class)->name('admin.formations');
+        Route::get('/admin/metiers', CareersManagement::class)->name('admin.careers');
         Route::get('/admin/ressources', ResourcesManagement::class)->name('admin.resources');
         Route::get('/admin/liaisons-parents', ParentLinksManagement::class)->name('admin.parent-links');
         Route::get('/admin/affectations', CounselorAssignments::class)->name('admin.assignments');
@@ -83,9 +101,7 @@ Route::middleware(['auth'])->group(function () {
 
     // Parent
     Route::middleware('role:parent')->group(function () {
-        Route::get('/parent', function () {
-            return view('parent.dashboard');
-        })->name('parent.dashboard');
+        Route::get('/parent', ParentDashboard::class)->name('parent.dashboard');
         Route::get('/parent/alertes', Notifications::class)->name('parent.notifications');
     });
 });
