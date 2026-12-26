@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             AcademicStructureSeeder::class,
             DemoDataSeeder::class,
             GamificationAndLocalDataSeeder::class,
+            CoteIvoireCatalogSeeder::class,
         ]);
     }
 }

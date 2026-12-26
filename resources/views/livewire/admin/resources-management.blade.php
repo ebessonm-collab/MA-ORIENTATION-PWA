@@ -28,6 +28,7 @@
                     <option value="metier">Métier</option>
                     <option value="formation">Formation</option>
                     <option value="competence">Compétence</option>
+                    <option value="opportunite">Opportunité</option>
                     <option value="autre">Autre</option>
                 </select>
             </div>

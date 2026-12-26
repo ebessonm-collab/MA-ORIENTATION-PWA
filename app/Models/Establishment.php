@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Establishment extends Model
 {
-    protected $fillable = ['name', 'city', 'type', 'region', 'description'];
+    protected $fillable = ['name', 'acronym', 'city', 'type', 'region', 'description', 'website'];
 
     public function programs(): HasMany
     {

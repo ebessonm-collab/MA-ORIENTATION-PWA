@@ -4,11 +4,8 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\Badge;
-use App\Models\Establishment;
-use App\Models\EstablishmentProgram;
 use App\Models\Quiz;
 use App\Models\QuizQuestion;
-use App\Models\Career;
 
 class GamificationAndLocalDataSeeder extends Seeder
 {
@@ -24,63 +21,6 @@ class GamificationAndLocalDataSeeder extends Seeder
         ];
         foreach ($badges as $b) {
             Badge::firstOrCreate(['slug' => $b['slug']], $b);
-        }
-
-        // Établissements ivoiriens
-        $establishments = [
-            [
-                'name' => 'Université Félix Houphouët-Boigny',
-                'city' => 'Abidjan',
-                'type' => 'Université',
-                'region' => 'Lagunes',
-                'programs' => [
-                    ['name' => 'Licence Informatique', 'level' => 'Bac+3', 'min_average' => 12, 'series_required' => 'C,D'],
-                    ['name' => 'Médecine', 'level' => 'Bac+7', 'min_average' => 14, 'series_required' => 'C,D'],
-                ]
-            ],
-            [
-                'name' => 'INP-HB (Yamoussoukro)',
-                'city' => 'Yamoussoukro',
-                'type' => 'Grande École',
-                'region' => 'Lacs',
-                'programs' => [
-                    ['name' => 'Ingénieur Informatique', 'level' => 'Bac+5', 'min_average' => 13, 'series_required' => 'C'],
-                    ['name' => 'Génie Civil', 'level' => 'Bac+5', 'min_average' => 12, 'series_required' => 'C,D'],
-                ]
-            ],
-            [
-                'name' => 'Lycée Technique d\'Abidjan',
-                'city' => 'Abidjan',
-                'type' => 'Lycée Technique',
-                'region' => 'Lagunes',
-                'programs' => [
-                    ['name' => 'BTS Informatique', 'level' => 'Bac+2', 'min_average' => 10, 'series_required' => 'C,D'],
-                    ['name' => 'BTS Comptabilité', 'level' => 'Bac+2', 'min_average' => 10, 'series_required' => 'A1,A2,C,D'],
-                ]
-            ],
-            [
-                'name' => 'Université Alassane Ouattara',
-                'city' => 'Bouaké',
-                'type' => 'Université',
-                'region' => 'Gbêkê',
-                'programs' => [
-                    ['name' => 'Licence Droit', 'level' => 'Bac+3', 'min_average' => 11, 'series_required' => 'A1,A2'],
-                    ['name' => 'Licence Économie', 'level' => 'Bac+3', 'min_average' => 11, 'series_required' => 'A1,A2,C,D'],
-                ]
-            ],
-        ];
-
-        foreach ($establishments as $data) {
-            $est = Establishment::firstOrCreate(
-                ['name' => $data['name']],
-                ['city' => $data['city'], 'type' => $data['type'], 'region' => $data['region']]
-            );
-            foreach ($data['programs'] as $prog) {
-                EstablishmentProgram::firstOrCreate(
-                    ['establishment_id' => $est->id, 'name' => $prog['name']],
-                    $prog
-                );
-            }
         }
 
         // Quiz exemple (style TurboLearn)
@@ -116,9 +56,5 @@ class GamificationAndLocalDataSeeder extends Seeder
             );
         }
 
-        // Enrichir quelques métiers "d'ici"
-        Career::where('name', 'Ingénieur Informatique')->update([
-            'description' => 'Très demandé en Côte d\'Ivoire (fintech, startups, administration). Salaire débutant : 300 000 - 600 000 FCFA.'
-        ]);
     }
 }
