@@ -4,8 +4,8 @@
   "description": "Plateforme d'orientation scolaire pour la Côte d'Ivoire",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f9fafb",
-  "theme_color": "#1d4ed8",
+  "background_color": "#F5F7FB",
+  "theme_color": "#2563EB",
   "orientation": "portrait-primary",
   "icons": [
     {

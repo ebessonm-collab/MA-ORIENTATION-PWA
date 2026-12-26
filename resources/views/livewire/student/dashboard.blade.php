@@ -1,30 +1,125 @@
-<div class="max-w-6xl mx-auto p-6">
-    <h1 class="text-3xl font-bold text-gray-800 mb-6">Tableau de bord Élève</h1>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-        <a href="{{ route('student.results') }}" class="block p-6 bg-blue-50 rounded-xl hover:bg-blue-100 transition">
-            <h2 class="text-xl font-semibold text-blue-800">Mes résultats</h2>
-            <p class="text-gray-600 mt-2">Ajouter ou consulter mes notes</p>
-        </a>
-        <a href="{{ route('student.cap-parcours') }}" class="block p-6 bg-green-50 rounded-xl hover:bg-green-100 transition">
-            <h2 class="text-xl font-semibold text-green-800">CAP PARCOURS</h2>
-            <p class="text-gray-600 mt-2">Mes expériences et compétences</p>
-        </a>
-    </div>
-
-    <div class="bg-white rounded-xl shadow p-6">
-        <h2 class="text-xl font-semibold mb-4">Derniers bulletins</h2>
-        @forelse($results as $result)
-            <div class="flex justify-between py-3 border-b">
-                <div>
-                    <span class="font-medium">{{ $result->academic_year }}</span> —
-                    {{ $result->level }} {{ $result->series_code }} —
-                    Trimestre {{ $result->trimester }}
+<div class="page-wrap space-y-6">
+    <section class="overflow-hidden rounded-2xl bg-gradient-to-r from-[#EEF5FF] to-[#C0DBFF] border border-blue-100">
+        <div class="grid lg:grid-cols-2 gap-6 items-center p-6 sm:p-8">
+            <div>
+                <p class="text-xs font-semibold tracking-[0.18em] text-blue-600 uppercase">Mon espace élève</p>
+                <h1 class="mt-2 text-3xl font-bold text-[#142B4A]">Bonjour, {{ auth()->user()->name }} !</h1>
+                <div class="mt-4 flex flex-wrap gap-2">
+                    <span class="badge-info">{{ $latestResult->level ?? 'Classe à renseigner' }}</span>
+                    <span class="badge bg-white text-navy border border-blue-100">Série {{ $latestResult->series_code ?? '—' }}</span>
+                    <span class="badge bg-white text-navy border border-blue-100">{{ $latestResult->academic_year ?? 'Année en cours' }}</span>
                 </div>
-                <div class="font-bold text-blue-700">{{ $result->average ?? '—' }}/20</div>
             </div>
-        @empty
-            <p class="text-gray-500">Aucun bulletin pour le moment.</p>
-        @endforelse
-    </div>
+            <div class="justify-self-end w-full max-w-md">
+                <img src="{{ asset('images/hero-student-parcours.svg') }}" alt="Illustration du parcours élève" class="w-full h-auto">
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-lg font-semibold text-navy mb-4">Mon parcours en un coup d'œil</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <article class="card p-5">
+                <div class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 19V5m0 14h16M8 15l3-4 3 2 4-6"/></svg>
+                </div>
+                <p class="text-sm text-slate-500">Moyenne générale</p>
+                <p class="mt-1 text-2xl font-bold text-navy">{{ $latestResult?->average !== null ? $latestResult->average.'/20' : '—' }}</p>
+            </article>
+            <article class="card p-5">
+                <div class="h-10 w-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                </div>
+                <p class="text-sm text-slate-500">Évolution / Progression</p>
+                <p class="mt-1 text-2xl font-bold text-navy">
+                    @if($evolution === null)
+                        —
+                    @else
+                        {{ $evolution > 0 ? '+' : '' }}{{ $evolution }}
+                    @endif
+                </p>
+            </article>
+            <article class="card p-5">
+                <div class="h-10 w-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 15l-3.5 2 1-4-3-2.6 4.1-.3L12 6.5l1.4 3.6 4.1.3-3 2.6 1 4z"/></svg>
+                </div>
+                <p class="text-sm text-slate-500">Compétences / Points</p>
+                <p class="mt-1 text-2xl font-bold text-navy">{{ $totalPoints }} pts</p>
+                <p class="text-xs text-slate-400 mt-1">{{ $skillsCount }} compétence{{ $skillsCount > 1 ? 's' : '' }}</p>
+            </article>
+            <article class="card p-5">
+                <div class="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/></svg>
+                </div>
+                <p class="text-sm text-slate-500">Expériences / Badges</p>
+                <p class="mt-1 text-2xl font-bold text-navy">{{ $experienceCount }} / {{ $badgeCount }}</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="grid lg:grid-cols-2 gap-6">
+        <div class="card p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-semibold text-navy">Évolution scolaire</h2>
+                <a href="{{ route('student.results') }}" class="text-sm text-brand">Ajouter un bulletin →</a>
+            </div>
+            @forelse($results as $result)
+                <div class="flex justify-between py-3 border-b border-slate-100 last:border-0">
+                    <div>
+                        <span class="font-medium text-navy">{{ $result->academic_year }}</span>
+                        <span class="text-slate-500"> — {{ $result->level }} {{ $result->series_code }} — Trimestre {{ $result->trimester }}</span>
+                    </div>
+                    <div class="font-bold text-brand">{{ $result->average ?? '—' }}/20</div>
+                </div>
+            @empty
+                <p class="text-slate-500">Aucun bulletin pour le moment.</p>
+            @endforelse
+
+            <h3 class="mt-6 mb-3 font-semibold text-navy">Dernières expériences</h3>
+            @forelse($experiences as $experience)
+                <div class="flex items-center justify-between py-2">
+                    <span class="text-sm text-slate-700">{{ $experience->title }}</span>
+                    <span class="{{ $experience->status === 'validated' ? 'badge-success' : ($experience->status === 'rejected' ? 'badge-danger' : 'badge-warning') }}">
+                        {{ $experience->status === 'validated' ? 'Validée' : ($experience->status === 'rejected' ? 'Rejetée' : 'En attente') }}
+                    </span>
+                </div>
+            @empty
+                <p class="text-sm text-slate-500">Aucune expérience CAP PARCOURS pour le moment.</p>
+            @endforelse
+        </div>
+
+        <div class="card p-6">
+            <h2 class="text-lg font-semibold text-navy mb-4">Mes prochaines étapes</h2>
+            <ul class="space-y-3">
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 h-5 w-5 rounded-full {{ $results->isNotEmpty() ? 'bg-emerald-500' : 'bg-slate-200' }} text-white text-xs flex items-center justify-center">{{ $results->isNotEmpty() ? '✓' : '1' }}</span>
+                    <div>
+                        <a href="{{ route('student.results') }}" class="font-medium text-navy hover:text-brand">Saisir mes résultats scolaires</a>
+                        <p class="text-sm text-slate-500">Ajoute ton dernier bulletin pour suivre ta moyenne.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 h-5 w-5 rounded-full {{ $experienceCount > 0 ? 'bg-emerald-500' : 'bg-slate-200' }} text-white text-xs flex items-center justify-center">{{ $experienceCount > 0 ? '✓' : '2' }}</span>
+                    <div>
+                        <a href="{{ route('student.cap-parcours') }}" class="font-medium text-navy hover:text-brand">Enrichir mon CAP PARCOURS</a>
+                        <p class="text-sm text-slate-500">Ajoute une expérience et les compétences mobilisées.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 h-5 w-5 rounded-full bg-slate-200 text-slate-600 text-xs flex items-center justify-center">3</span>
+                    <div>
+                        <a href="{{ route('student.recommendations') }}" class="font-medium text-navy hover:text-brand">Explorer métiers et formations</a>
+                        <p class="text-sm text-slate-500">Consulte les recommandations indicatives liées à ton profil.</p>
+                    </div>
+                </li>
+                <li class="flex items-start gap-3">
+                    <span class="mt-0.5 h-5 w-5 rounded-full {{ $validatedExperiences > 0 ? 'bg-emerald-500' : 'bg-slate-200' }} text-white text-xs flex items-center justify-center">{{ $validatedExperiences > 0 ? '✓' : '4' }}</span>
+                    <div>
+                        <a href="{{ route('student.progression') }}" class="font-medium text-navy hover:text-brand">Suivre mes badges et points</a>
+                        <p class="text-sm text-slate-500">Visualise ta progression et les badges déjà obtenus.</p>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </section>
 </div>

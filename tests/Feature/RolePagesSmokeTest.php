@@ -12,7 +12,7 @@ class RolePagesSmokeTest extends TestCase
         $this->get('/login')->assertOk();
         $this->get('/register')->assertOk();
         $this->get('/forgot-password')->assertOk();
-        $this->get('/')->assertRedirect('/dashboard');
+        $this->get('/')->assertOk()->assertSee('Ton avenir ne se choisit pas au hasard.', false);
     }
 
     public function test_student_pages_are_reachable(): void
@@ -36,6 +36,11 @@ class RolePagesSmokeTest extends TestCase
         ] as $uri) {
             $this->get($uri)->assertOk();
         }
+
+        $this->get('/eleve')
+            ->assertSee('Bonjour, '.$user->name, false)
+            ->assertSee('Mon parcours en un coup d\'œil', false)
+            ->assertSee('/images/hero-student-parcours.svg', false);
     }
 
     public function test_counselor_pages_are_reachable(): void
@@ -46,7 +51,7 @@ class RolePagesSmokeTest extends TestCase
         $this->actingAs($user);
 
         $this->get('/dashboard')->assertRedirect('/conseiller/validation');
-        $this->get('/conseiller/validation')->assertOk();
+        $this->get('/conseiller/validation')->assertOk()->assertSee('Validation des expériences CAP PARCOURS', false);
     }
 
     public function test_admin_pages_are_reachable(): void
@@ -55,6 +60,8 @@ class RolePagesSmokeTest extends TestCase
         $this->assertNotNull($user);
 
         $this->actingAs($user);
+
+        $this->get('/dashboard')->assertRedirect('/admin/utilisateurs');
 
         foreach ([
             '/admin/utilisateurs',
@@ -65,6 +72,8 @@ class RolePagesSmokeTest extends TestCase
         ] as $uri) {
             $this->get($uri)->assertOk();
         }
+
+        $this->get('/admin/utilisateurs')->assertSee('Gestion des utilisateurs', false);
     }
 
     public function test_parent_pages_are_reachable(): void
@@ -75,7 +84,7 @@ class RolePagesSmokeTest extends TestCase
         $this->actingAs($user);
 
         $this->get('/dashboard')->assertRedirect('/parent');
-        $this->get('/parent')->assertOk();
+        $this->get('/parent')->assertOk()->assertSee('Espace Parent', false);
         $this->get('/parent/alertes')->assertOk();
     }
 }

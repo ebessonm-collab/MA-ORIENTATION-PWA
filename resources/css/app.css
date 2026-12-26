@@ -2,7 +2,68 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter-latin-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter-latin-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter-latin-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Inter';
+    src: url('/fonts/inter-latin-700.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Figtree';
+    src: url('/fonts/figtree-latin-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Figtree';
+    src: url('/fonts/figtree-latin-500.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Figtree';
+    src: url('/fonts/figtree-latin-600.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Figtree';
+    src: url('/fonts/figtree-latin-700.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
 @layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
     [type='text'],
     [type='email'],
     [type='password'],
@@ -12,6 +73,88 @@
     [type='tel'],
     textarea,
     select {
-        @apply border-gray-300 rounded-md shadow-sm;
+        @apply border-slate-300 rounded-lg shadow-sm focus:border-blue-500 focus:ring-blue-500;
+    }
+}
+
+@layer components {
+    .page-wrap {
+        @apply max-w-6xl mx-auto px-4 sm:px-6 py-6;
+    }
+
+    .page-title {
+        @apply text-2xl sm:text-3xl font-bold text-navy;
+    }
+
+    .page-subtitle {
+        @apply mt-1 text-sm sm:text-base text-slate-500;
+    }
+
+    .card {
+        @apply bg-white rounded-xl border border-slate-200/80 shadow-sm;
+    }
+
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-brand text-white font-medium rounded-lg hover:bg-brand-700 transition;
+    }
+
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-brand font-medium rounded-lg border border-blue-200 hover:bg-blue-50 transition;
+    }
+
+    .btn-success {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-700 transition;
+    }
+
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2 bg-rose-600 text-white font-medium rounded-lg hover:bg-rose-700 transition;
+    }
+
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    }
+
+    .badge-success {
+        @apply badge bg-emerald-100 text-emerald-800;
+    }
+
+    .badge-warning {
+        @apply badge bg-amber-100 text-amber-800;
+    }
+
+    .badge-danger {
+        @apply badge bg-rose-100 text-rose-800;
+    }
+
+    .badge-info {
+        @apply badge bg-blue-100 text-blue-800;
+    }
+
+    .flash-success {
+        @apply mb-6 p-4 bg-emerald-50 text-emerald-800 border border-emerald-100 rounded-xl;
+    }
+
+    .table-clean {
+        @apply w-full text-sm text-left;
+    }
+
+    .table-clean thead {
+        @apply bg-slate-50 text-slate-500 uppercase text-xs tracking-wide;
+    }
+
+    .table-clean th {
+        @apply px-4 py-3 font-semibold;
+    }
+
+    .table-clean td {
+        @apply px-4 py-3 text-slate-700;
+    }
+
+    .nav-link {
+        @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-white/10 hover:text-white transition;
+    }
+
+    .nav-link-active {
+        @apply bg-white/10 text-white;
     }
 }

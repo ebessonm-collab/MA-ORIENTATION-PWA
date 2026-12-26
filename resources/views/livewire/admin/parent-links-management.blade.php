@@ -1,41 +1,39 @@
-<div class="max-w-6xl mx-auto p-6">
-    <h1 class="text-2xl font-bold mb-6">Validation des liaisons parent–élève</h1>
+<div class="page-wrap">
+    <div class="mb-6">
+        <h1 class="page-title">Validation des liaisons parent–élève</h1>
+        <p class="page-subtitle">Validez ou refusez les demandes de liaison.</p>
+    </div>
 
     @if (session()->has('success'))
-        <div class="mb-4 p-4 bg-green-100 text-green-800 rounded">{{ session('success') }}</div>
+        <div class="flash-success">{{ session('success') }}</div>
     @endif
 
-    <div class="bg-white rounded-xl shadow overflow-hidden">
-        <table class="w-full text-sm">
-            <thead class="bg-gray-50">
+    <div class="card overflow-x-auto">
+        <table class="table-clean">
+            <thead>
                 <tr>
-                    <th class="px-4 py-3 text-left">Parent</th>
-                    <th class="px-4 py-3 text-left">Élève</th>
-                    <th class="px-4 py-3 text-left">Statut</th>
-                    <th class="px-4 py-3 text-left">Actions</th>
+                    <th>Parent</th>
+                    <th>Élève</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
-            <tbody class="divide-y">
+            <tbody class="divide-y divide-slate-100">
                 @foreach($links as $link)
                     <tr>
-                        <td class="px-4 py-3">{{ $link->parent_name }}<br><span class="text-xs text-gray-500">{{ $link->parent_email }}</span></td>
-                        <td class="px-4 py-3">{{ $link->student_name }}<br><span class="text-xs text-gray-500">{{ $link->student_matricule }}</span></td>
-                        <td class="px-4 py-3">
-                            <span class="px-2 py-1 rounded text-xs
-                                @if($link->status === 'validee') bg-green-100 text-green-800
-                                @elseif($link->status === 'refusee') bg-red-100 text-red-800
-                                @else bg-yellow-100 text-yellow-800 @endif">
+                        <td>{{ $link->parent_name }}<br><span class="text-xs text-slate-400">{{ $link->parent_email }}</span></td>
+                        <td>{{ $link->student_name }}<br><span class="text-xs text-slate-400">{{ $link->student_matricule }}</span></td>
+                        <td>
+                            <span class="{{ $link->status === 'validee' ? 'badge-success' : ($link->status === 'refusee' ? 'badge-danger' : 'badge-warning') }}">
                                 {{ $link->status }}
                             </span>
                         </td>
-                        <td class="px-4 py-3">
+                        <td>
                             @if($link->status === 'en_attente')
-                                <div class="flex gap-2 items-center">
-                                    <button wire:click="validateLink({{ $link->parent_id }}, {{ $link->student_id }})"
-                                            class="px-3 py-1 bg-green-600 text-white text-xs rounded">Valider</button>
-                                    <input type="text" wire:model="comment" placeholder="Motif refus" class="text-xs rounded border-gray-300 w-32">
-                                    <button wire:click="rejectLink({{ $link->parent_id }}, {{ $link->student_id }})"
-                                            class="px-3 py-1 bg-red-600 text-white text-xs rounded">Refuser</button>
+                                <div class="flex flex-wrap gap-2 items-center">
+                                    <button wire:click="validateLink({{ $link->parent_id }}, {{ $link->student_id }})" class="px-3 py-1 bg-emerald-600 text-white text-xs rounded-lg">Valider</button>
+                                    <input type="text" wire:model="comment" placeholder="Motif refus" class="text-xs w-32">
+                                    <button wire:click="rejectLink({{ $link->parent_id }}, {{ $link->student_id }})" class="px-3 py-1 bg-rose-600 text-white text-xs rounded-lg">Refuser</button>
                                 </div>
                             @endif
                         </td>
