@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    [type='text'],
+    [type='email'],
+    [type='password'],
+    [type='number'],
+    [type='url'],
+    [type='search'],
+    [type='tel'],
+    textarea,
+    select {
+        @apply border-gray-300 rounded-md shadow-sm;
+    }
+}

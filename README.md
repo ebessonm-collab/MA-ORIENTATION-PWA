@@ -1,1 +1,97 @@
-# MA-ORIENTATION-PWA
+# MA-ORIENTATION
+
+Plateforme d’orientation scolaire et professionnelle pour la Côte d’Ivoire. Prototype multi-rôles (Élève, Parent, Conseiller, Admin) construit avec Laravel 11, Livewire 3, Tailwind CSS, Alpine.js, Spatie Laravel Permission et une coquille PWA.
+
+## Prérequis
+
+- PHP 8.2 ou 8.3+ avec les extensions `mbstring`, `xml`, `curl`, `mysql`, `zip`, `bcmath`, `intl`, `gd`
+- Composer 2
+- Node.js 18+ et npm
+- MySQL 8 (base `ma_orientation`)
+
+## Installation locale
+
+```bash
+# 1. Dépendances PHP
+composer install
+
+# 2. Dépendances frontend et build (Tailwind CSS, Alpine.js, Vite)
+npm install
+npm run build
+
+# 3. Environnement
+cp .env.example .env
+php artisan key:generate
+```
+
+Dans `.env`, vérifier la connexion MySQL :
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=ma_orientation
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Créer la base si besoin :
+
+```sql
+CREATE DATABASE ma_orientation CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+Puis migrer, peupler les données de démonstration et lancer le serveur :
+
+```bash
+php artisan migrate --seed
+php artisan serve
+```
+
+L’application est alors disponible sur [http://localhost:8000](http://localhost:8000).
+
+Les seeders peuvent aussi être lancés un par un :
+
+```bash
+php artisan db:seed --class=AcademicStructureSeeder
+php artisan db:seed --class=DemoDataSeeder
+php artisan db:seed --class=GamificationAndLocalDataSeeder
+```
+
+## Comptes de démonstration
+
+Mot de passe commun : `password`
+
+| Rôle        | Email                        | Matricule        |
+|-------------|------------------------------|------------------|
+| Admin       | admin@ma-orientation.ci      | —                |
+| Conseiller  | conseiller@ma-orientation.ci | —                |
+| Élève       | eleve@ma-orientation.ci      | 2024-ABJ-12345   |
+| Parent      | parent@ma-orientation.ci     | —                |
+
+La connexion accepte l’email ou le matricule.
+
+## Modules
+
+- **Élève** : tableau de bord, saisie des résultats avec coefficients MENA (3ème → Terminale, séries A1/A2/C/D), CAP PARCOURS, progression, recommandations, quiz, établissements, ressources
+- **Parent** : consultation des bulletins de l’enfant lié et alertes
+- **Conseiller** : validation / rejet des expériences CAP PARCOURS des élèves affectés
+- **Admin** : utilisateurs, ressources, liaisons parent–élève, affectations conseillers, journal d’audit
+
+## Stack
+
+- Laravel 11
+- Livewire 3
+- Tailwind CSS
+- Alpine.js (fourni à l’exécution par Livewire)
+- Spatie Laravel Permission
+- PWA (`public/manifest.json`, `public/sw.js`, `public/offline.html`)
+- MySQL
+
+## Tests
+
+```bash
+php artisan test
+```
+
+Une checklist de tests manuels multi-comptes est disponible dans `CHECKLIST_TESTS.md`.
