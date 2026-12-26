@@ -1,9 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <p class="text-xs font-semibold tracking-[0.18em] text-teal-700 uppercase">Passeport de compétences</p>
-        <h1 class="page-title">Mon CAP PARCOURS</h1>
-        <p class="page-subtitle">Ajoute tes expériences et fais-les valider par ton conseiller.</p>
-    </div>
+    <x-photo-banner
+        image="images/feature-cap-parcours.webp"
+        alt="Jeune diplômée présentant les preuves de son parcours"
+        eyebrow="Passeport de compétences"
+        title="Mon CAP PARCOURS"
+        subtitle="Ajoute tes expériences et fais-les valider par ton conseiller."
+    />
 
     @if (session()->has('success'))
         <div class="flash-success">{{ session('success') }}</div>

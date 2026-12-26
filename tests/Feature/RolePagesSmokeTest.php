@@ -40,7 +40,7 @@ class RolePagesSmokeTest extends TestCase
         $this->get('/eleve')
             ->assertSee('Bonjour, '.$user->name, false)
             ->assertSee('Mon parcours en un coup d\'œil', false)
-            ->assertSee('/images/hero-student-parcours.svg', false);
+            ->assertSee('/images/auth-campus.webp', false);
     }
 
     public function test_counselor_pages_are_reachable(): void

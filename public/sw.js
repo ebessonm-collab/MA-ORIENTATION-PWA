@@ -1,11 +1,19 @@
-const CACHE_NAME = 'ma-orientation-v2';
+const CACHE_NAME = 'ma-orientation-v3';
 const urlsToCache = [
   '/',
   '/login',
   '/register',
   '/offline.html',
-  '/images/hero-abidjan.svg',
-  '/images/hero-student-parcours.svg'
+  '/images/logo-mao.png',
+  '/images/logo-mao-mark.png',
+  '/images/hero-abidjan-students.webp',
+  '/images/feature-suivi-scolaire.webp',
+  '/images/feature-metiers.webp',
+  '/images/feature-formations.webp',
+  '/images/feature-cap-parcours.webp',
+  '/images/feature-accompagnement.webp',
+  '/images/role-parent-eleve.webp',
+  '/images/auth-campus.webp'
 ];
 
 self.addEventListener('install', event => {

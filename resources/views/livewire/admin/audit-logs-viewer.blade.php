@@ -1,8 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Journal d’audit</h1>
-        <p class="page-subtitle">Historique des actions sensibles de la plateforme.</p>
-    </div>
+    <x-photo-banner
+        image="images/auth-campus.webp"
+        alt="Campus scolaire suivi par l'administration"
+        eyebrow="Administration"
+        title="Journal d’audit"
+        subtitle="Historique des actions sensibles de la plateforme."
+    />
 
     <div class="card overflow-x-auto">
         <table class="table-clean">

@@ -1,18 +1,18 @@
 <div class="page-wrap space-y-6">
-    <section class="overflow-hidden rounded-2xl bg-gradient-to-r from-[#EEF5FF] to-[#C0DBFF] border border-blue-100">
-        <div class="grid lg:grid-cols-2 gap-6 items-center p-6 sm:p-8">
-            <div>
-                <p class="text-xs font-semibold tracking-[0.18em] text-blue-600 uppercase">Mon espace élève</p>
-                <h1 class="mt-2 text-3xl font-bold text-[#142B4A]">Bonjour, {{ auth()->user()->name }} !</h1>
+    <section class="relative overflow-hidden rounded-2xl shadow-sm min-h-[220px]">
+        <img src="{{ asset('images/auth-campus.webp') }}" alt="Élèves en uniforme sur le campus de leur établissement" class="absolute inset-y-0 right-0 h-full w-full lg:w-1/2 object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0F2D54] via-[#124680]/94 to-[#124680]/55"></div>
+        <div class="relative grid lg:grid-cols-2 gap-6 items-center p-6 sm:p-8">
+            <div class="text-white">
+                <p class="text-xs font-semibold tracking-[0.18em] text-[#FFF4E6] uppercase">Mon espace élève</p>
+                <h1 class="mt-2 text-3xl font-bold">Bonjour, {{ auth()->user()->name }} !</h1>
                 <div class="mt-4 flex flex-wrap gap-2">
-                    <span class="badge-info">{{ $latestResult->level ?? 'Classe à renseigner' }}</span>
-                    <span class="badge bg-white text-navy border border-blue-100">Série {{ $latestResult->series_code ?? '—' }}</span>
-                    <span class="badge bg-white text-navy border border-blue-100">{{ $latestResult->academic_year ?? 'Année en cours' }}</span>
+                    <span class="badge bg-accent text-white">{{ $latestResult->level ?? 'Classe à renseigner' }}</span>
+                    <span class="badge bg-white/15 text-white border border-white/20">Série {{ $latestResult->series_code ?? '—' }}</span>
+                    <span class="badge bg-white/15 text-white border border-white/20">{{ $latestResult->academic_year ?? 'Année en cours' }}</span>
                 </div>
             </div>
-            <div class="justify-self-end w-full max-w-md">
-                <img src="{{ asset('images/hero-student-parcours.svg') }}" alt="Illustration du parcours élève" class="w-full h-auto">
-            </div>
+            <div class="hidden lg:block"></div>
         </div>
     </section>
 

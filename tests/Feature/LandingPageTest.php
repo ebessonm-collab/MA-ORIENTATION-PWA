@@ -20,7 +20,8 @@ class LandingPageTest extends TestCase
         $response->assertSee('ÉCOSYSTÈME ÉDUCATIF', false);
         $response->assertSee('Prêt à explorer ton avenir ?', false);
         $response->assertSee('Abidjan, Côte d\'Ivoire', false);
-        $response->assertSee('/images/hero-abidjan.svg', false);
+        $response->assertSee('/images/hero-abidjan-students.webp', false);
+        $response->assertSee('/images/logo-mao-mark.png', false);
         $response->assertSee(route('login'), false);
         $response->assertSee(route('register'), false);
     }

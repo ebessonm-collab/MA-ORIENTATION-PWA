@@ -1,8 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Validation des liaisons parent–élève</h1>
-        <p class="page-subtitle">Validez ou refusez les demandes de liaison.</p>
-    </div>
+    <x-photo-banner
+        image="images/role-parent-eleve.webp"
+        alt="Parent et élève travaillant ensemble"
+        eyebrow="Administration"
+        title="Validation des liaisons parent–élève"
+        subtitle="Validez ou refusez les demandes de liaison."
+    />
 
     @if (session()->has('success'))
         <div class="flash-success">{{ session('success') }}</div>

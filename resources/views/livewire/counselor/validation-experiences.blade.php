@@ -1,9 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <p class="text-xs font-semibold tracking-[0.18em] text-blue-600 uppercase">Espace conseiller</p>
-        <h1 class="page-title">Validation des expériences CAP PARCOURS</h1>
-        <p class="page-subtitle">Validez ou refusez les expériences des élèves qui vous sont affectés.</p>
-    </div>
+    <x-photo-banner
+        image="images/feature-accompagnement.webp"
+        alt="Conseillère accompagnant des élèves dans leur orientation"
+        eyebrow="Espace conseiller"
+        title="Validation des expériences CAP PARCOURS"
+        subtitle="Validez ou refusez les expériences des élèves qui vous sont affectés."
+    />
 
     @if (session()->has('success'))
         <div class="flash-success">{{ session('success') }}</div>

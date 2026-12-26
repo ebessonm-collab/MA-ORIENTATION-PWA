@@ -17,12 +17,12 @@
                 @error('password') <span class="text-rose-500 text-sm">{{ $message }}</span> @enderror
             </div>
 
-            <div class="flex items-center justify-between">
+            <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <label class="flex items-center gap-2 text-sm text-slate-600">
                     <input type="checkbox" wire:model="remember" class="rounded border-slate-300 text-brand focus:ring-brand">
                     Se souvenir de moi
                 </label>
-                <a href="{{ route('password.request') }}" class="text-sm text-brand">Mot de passe oublié ?</a>
+                <a href="{{ route('password.request') }}" class="text-sm text-brand whitespace-nowrap">Mot de passe oublié ?</a>
             </div>
 
             <button type="submit" class="btn-primary w-full py-3">

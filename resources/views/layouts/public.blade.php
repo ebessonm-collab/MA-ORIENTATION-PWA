@@ -6,10 +6,12 @@
     <title>@yield('title', 'MA-ORIENTATION — Construis ton avenir')</title>
 
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563EB">
+    <meta name="theme-color" content="#124680">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="MA-ORIENTATION">
+    <link rel="icon" type="image/png" href="/images/logo-mao-mark.png">
+    <link rel="icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
 
     @vite(['resources/css/app.css', 'resources/js/public.js'])

@@ -1,8 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Ressources utiles</h1>
-        <p class="page-subtitle">Documents, vidéos et liens pour avancer dans ton orientation.</p>
-    </div>
+    <x-photo-banner
+        image="images/feature-formations.webp"
+        alt="Espace de formation et de ressources documentaires"
+        eyebrow="Ressources"
+        title="Ressources utiles"
+        subtitle="Documents, vidéos et liens pour avancer dans ton orientation."
+    />
 
     <div class="flex flex-col md:flex-row gap-4 mb-6">
         <input type="text" wire:model.live="search" placeholder="Rechercher une ressource..." class="flex-1">

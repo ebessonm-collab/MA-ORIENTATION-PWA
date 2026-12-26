@@ -1,8 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Gestion des utilisateurs</h1>
-        <p class="page-subtitle">Consultez les comptes et leurs rôles.</p>
-    </div>
+    <x-photo-banner
+        image="images/auth-campus.webp"
+        alt="Élèves d'un établissement scolaire partenaire"
+        eyebrow="Administration"
+        title="Gestion des utilisateurs"
+        subtitle="Consultez les comptes et leurs rôles."
+    />
 
     <div class="card overflow-hidden">
         <table class="table-clean">
