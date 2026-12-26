@@ -1,8 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Affectation des conseillers</h1>
-        <p class="page-subtitle">Associez un conseiller à un élève pour le suivi CAP PARCOURS.</p>
-    </div>
+    <x-photo-banner
+        image="images/feature-accompagnement.webp"
+        alt="Conseiller accompagnant le parcours d'un élève"
+        eyebrow="Administration"
+        title="Affectation des conseillers"
+        subtitle="Associez un conseiller à un élève pour le suivi CAP PARCOURS."
+    />
 
     @if (session()->has('success'))
         <div class="flash-success">{{ session('success') }}</div>

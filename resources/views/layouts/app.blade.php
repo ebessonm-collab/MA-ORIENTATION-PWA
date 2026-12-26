@@ -6,10 +6,12 @@
     <title>{{ $title ?? 'MA-ORIENTATION' }}</title>
 
     <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#2563EB">
+    <meta name="theme-color" content="#124680">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="MA-ORIENTATION">
+    <link rel="icon" type="image/png" href="/images/logo-mao-mark.png">
+    <link rel="icon" href="/favicon.ico">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -31,17 +33,17 @@
         <div x-show="sidebarOpen" x-cloak class="fixed inset-0 z-30 bg-navy/50 lg:hidden" @click="sidebarOpen = false"></div>
 
         <aside
-            class="fixed inset-y-0 left-0 z-40 w-72 h-screen bg-[#142B4A] text-slate-300 flex flex-col transform transition-transform duration-200 lg:translate-x-0"
+            class="fixed inset-y-0 left-0 z-40 w-72 h-screen bg-gradient-to-b from-[#0F2D54] to-[#124680] text-slate-300 flex flex-col transform transition-transform duration-200 lg:translate-x-0"
             :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
         >
             <div class="px-5 py-5 border-b border-white/10">
-                <x-brand-logo light />
+                <x-brand-logo light badge />
             </div>
 
             <nav class="flex-1 overflow-y-auto px-3 py-4 space-y-6">
                 @if($user?->hasRole('eleve'))
                     <div>
-                        <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-500">Espace élève</p>
+                        <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-400">Espace élève</p>
                         <a href="{{ route('student.dashboard') }}" class="nav-link {{ request()->routeIs('student.dashboard') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
                             Tableau de bord
@@ -72,7 +74,7 @@
                         </a>
                     </div>
 
-                    <a href="{{ route('student.cap-parcours') }}" class="block mx-1 rounded-xl bg-[#E5F8F7] text-[#142B4A] p-4 hover:bg-[#d7f3f1] transition">
+                    <a href="{{ route('student.cap-parcours') }}" class="block mx-1 rounded-xl bg-[#E5F8F7] text-[#124680] p-4 hover:bg-[#d7f3f1] transition">
                         <p class="text-[11px] uppercase tracking-wider font-semibold text-teal-700">Passeport de compétences</p>
                         <p class="mt-1 font-bold">CAP PARCOURS</p>
                         <p class="mt-1 text-xs text-slate-600">Expériences, compétences et validations.</p>
@@ -81,7 +83,7 @@
 
                 @if($user?->hasRole('parent'))
                     <div>
-                        <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-500">Espace parent</p>
+                        <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-400">Espace parent</p>
                         <a href="{{ route('parent.dashboard') }}" class="nav-link {{ request()->routeIs('parent.dashboard') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l9-9 9 9M5 10v10h14V10"/></svg>
                             Tableau de bord
@@ -95,7 +97,7 @@
 
                 @if($user?->hasRole('conseiller'))
                     <div>
-                        <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-500">Espace conseiller</p>
+                        <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-400">Espace conseiller</p>
                         <a href="{{ route('counselor.validation') }}" class="nav-link {{ request()->routeIs('counselor.validation') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             Validations CAP PARCOURS
@@ -105,7 +107,7 @@
 
                 @if($user?->hasRole('admin'))
                     <div>
-                        <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-500">Administration</p>
+                        <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-400">Administration</p>
                         <a href="{{ route('admin.users') }}" class="nav-link {{ request()->routeIs('admin.users') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M16 3.1a4 4 0 010 7.8M21 21v-2a4 4 0 00-3-3.9M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
                             Utilisateurs
@@ -137,7 +139,7 @@
                     </div>
                     <div class="min-w-0">
                         <p class="text-sm font-medium text-white truncate">{{ $user?->name }}</p>
-                        <p class="text-xs text-slate-400">{{ $roleLabel }}</p>
+                        <p class="text-xs text-slate-300">{{ $roleLabel }}</p>
                     </div>
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
@@ -157,6 +159,9 @@
                         <button type="button" class="lg:hidden p-2 rounded-lg border border-slate-200 text-navy" @click="sidebarOpen = true" aria-label="Ouvrir le menu">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
                         </button>
+                        <a href="{{ url('/') }}" class="lg:hidden inline-flex items-center justify-center bg-white p-1 rounded-xl shadow-sm border border-slate-100">
+                            <img src="{{ asset('images/logo-mao-mark.png') }}" alt="Emblème MAO" class="h-8 w-8 object-contain">
+                        </a>
                         <div>
                             <p class="text-sm font-semibold text-navy">{{ $user?->name }}</p>
                             <p class="text-xs text-slate-500 lg:hidden">{{ $roleLabel }}</p>

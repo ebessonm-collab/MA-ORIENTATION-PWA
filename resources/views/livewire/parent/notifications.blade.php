@@ -1,8 +1,11 @@
 <div class="page-wrap max-w-3xl">
-    <div class="mb-6">
-        <h1 class="page-title">Alertes</h1>
-        <p class="page-subtitle">Les notifications liées au parcours de votre enfant.</p>
-    </div>
+    <x-photo-banner
+        image="images/role-parent-eleve.webp"
+        alt="Parent suivant les alertes du parcours de son enfant"
+        eyebrow="Espace parent"
+        title="Alertes"
+        subtitle="Les notifications liées au parcours de votre enfant."
+    />
 
     @forelse($notifications as $notif)
         <div class="card p-4 mb-3 {{ $notif->read_at ? 'opacity-70' : 'border-l-4 border-blue-500' }}">

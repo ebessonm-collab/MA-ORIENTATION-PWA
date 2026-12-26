@@ -1,8 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Établissements & Filières en Côte d'Ivoire</h1>
-        <p class="page-subtitle">Recherche un établissement et consulte les filières proposées.</p>
-    </div>
+    <x-photo-banner
+        image="images/feature-formations.webp"
+        alt="Étudiants dans un établissement de formation"
+        eyebrow="Formations"
+        title="Établissements & Filières en Côte d'Ivoire"
+        subtitle="Recherche un établissement et consulte les filières proposées."
+    />
 
     <div class="flex flex-col sm:flex-row gap-4 mb-6">
         <input type="text" wire:model.live="search" placeholder="Rechercher un établissement..." class="flex-1">

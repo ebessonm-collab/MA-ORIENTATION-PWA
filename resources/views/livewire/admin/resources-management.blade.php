@@ -1,8 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Gestion des ressources</h1>
-        <p class="page-subtitle">Ajoutez ou retirez les ressources visibles par les élèves.</p>
-    </div>
+    <x-photo-banner
+        image="images/feature-formations.webp"
+        alt="Ressources de formation pour les élèves"
+        eyebrow="Administration"
+        title="Gestion des ressources"
+        subtitle="Ajoutez ou retirez les ressources visibles par les élèves."
+    />
 
     @if (session()->has('success'))
         <div class="flash-success">{{ session('success') }}</div>

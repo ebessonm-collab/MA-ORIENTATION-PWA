@@ -1,8 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Mon suivi scolaire</h1>
-        <p class="page-subtitle">Ajoute tes notes avec les coefficients MENA pour calculer ta moyenne.</p>
-    </div>
+    <x-photo-banner
+        image="images/feature-suivi-scolaire.webp"
+        alt="Élève suivant ses résultats scolaires sur ordinateur"
+        eyebrow="Suivi scolaire"
+        title="Mon suivi scolaire"
+        subtitle="Ajoute tes notes avec les coefficients MENA pour calculer ta moyenne."
+    />
 
     <div class="card p-6">
         @if (session()->has('success'))

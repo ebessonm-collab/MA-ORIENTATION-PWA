@@ -1,4 +1,11 @@
 <div class="page-wrap max-w-2xl">
+    <x-photo-banner
+        image="images/feature-metiers.webp"
+        alt="Élève se préparant à un quiz d'orientation"
+        eyebrow="Quiz"
+        title="Quiz d'orientation"
+        subtitle="Teste tes connaissances et avance dans ton parcours."
+    />
     @if(!$quiz)
         <div class="card p-8 text-center text-slate-500">Aucun quiz disponible.</div>
     @elseif($finished)

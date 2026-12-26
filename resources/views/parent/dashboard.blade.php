@@ -6,11 +6,13 @@
     $pending = auth()->user()->children()->wherePivot('status', 'en_attente')->get();
 @endphp
 <div class="page-wrap">
-    <div class="mb-6">
-        <p class="text-xs font-semibold tracking-[0.18em] text-blue-600 uppercase">Mon espace parent</p>
-        <h1 class="page-title">Espace Parent</h1>
-        <p class="page-subtitle">Suivez les bulletins de votre enfant et les alertes du parcours.</p>
-    </div>
+    <x-photo-banner
+        image="images/role-parent-eleve.webp"
+        alt="Parent accompagnant son enfant dans son travail scolaire"
+        eyebrow="Mon espace parent"
+        title="Espace Parent"
+        subtitle="Suivez les bulletins de votre enfant et les alertes du parcours."
+    />
 
     @if($pending->isNotEmpty())
         <div class="mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-800">

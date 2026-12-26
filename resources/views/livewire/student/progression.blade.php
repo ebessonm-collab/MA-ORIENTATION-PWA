@@ -1,8 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Ma progression</h1>
-        <p class="page-subtitle">Tes points et badges se débloquent au fil du parcours.</p>
-    </div>
+    <x-photo-banner
+        image="images/feature-suivi-scolaire.webp"
+        alt="Élève motivé suivant sa progression scolaire"
+        eyebrow="Progression"
+        title="Ma progression"
+        subtitle="Tes points et badges se débloquent au fil du parcours."
+    />
 
     <div class="card p-6 mb-6 flex items-center justify-between">
         <div>

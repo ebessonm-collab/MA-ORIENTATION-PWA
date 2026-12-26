@@ -1,11 +1,11 @@
 <div class="page-wrap">
-    <div class="mb-6">
-        <h1 class="page-title">Recommandations indicatives</h1>
-        <p class="page-subtitle">
-            Ces suggestions sont basées sur ton profil actuel. Elles ne constituent pas une décision d’admission ni une garantie.
-            Vérifie toujours les conditions officielles auprès des établissements.
-        </p>
-    </div>
+    <x-photo-banner
+        image="images/feature-metiers.webp"
+        alt="Professionnel explorant des pistes de métiers et de formations"
+        eyebrow="Métiers et formations"
+        title="Recommandations indicatives"
+        subtitle="Ces suggestions sont basées sur ton profil actuel. Elles ne constituent pas une décision d’admission ni une garantie. Vérifie toujours les conditions officielles auprès des établissements."
+    />
 
     @if($lastResult)
         <div class="rounded-xl border border-blue-200 bg-blue-50 p-4 mb-6">
