@@ -19,6 +19,7 @@ class User extends Authenticatable
         'email',
         'matricule',
         'phone',
+        'school_name',
         'password',
     ];
 
@@ -64,5 +65,20 @@ class User extends Authenticatable
     public function experiences(): HasMany
     {
         return $this->hasMany(Experience::class);
+    }
+
+    public function counselorNotes(): HasMany
+    {
+        return $this->hasMany(CounselorNote::class, 'student_id');
+    }
+
+    public function orientationSessions(): HasMany
+    {
+        return $this->hasMany(OrientationSession::class, 'student_id');
+    }
+
+    public function counseledSessions(): HasMany
+    {
+        return $this->hasMany(OrientationSession::class, 'counselor_id');
     }
 }

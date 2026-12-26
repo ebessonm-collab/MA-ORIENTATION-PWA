@@ -90,7 +90,7 @@
                         </a>
                         <a href="{{ route('parent.notifications') }}" class="nav-link {{ request()->routeIs('parent.notifications') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 10-12 0v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0a3 3 0 11-6 0"/></svg>
-                            Alertes
+                            Alertes & notifications
                         </a>
                     </div>
                 @endif
@@ -98,9 +98,21 @@
                 @if($user?->hasRole('conseiller'))
                     <div>
                         <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-400">Espace conseiller</p>
-                        <a href="{{ route('counselor.validation') }}" class="nav-link {{ request()->routeIs('counselor.validation') ? 'nav-link-active' : '' }}">
+                        <a href="{{ route('counselor.dashboard') }}" class="nav-link {{ request()->routeIs('counselor.dashboard') ? 'nav-link-active' : '' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
+                            Tableau de bord
+                        </a>
+                        <a href="{{ route('counselor.students') }}" class="nav-link {{ request()->routeIs('counselor.students') || request()->routeIs('counselor.student') ? 'nav-link-active' : '' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M16 3.1a4 4 0 010 7.8M21 21v-2a4 4 0 00-3-3.9M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
+                            Mes élèves
+                        </a>
+                        <a href="{{ route('counselor.sessions') }}" class="nav-link {{ request()->routeIs('counselor.sessions') ? 'nav-link-active' : '' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 7V3m8 4V3M5 11h14M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            Séances d'orientation
+                        </a>
+                        <a href="{{ route('counselor.validation') }}" class="nav-link {{ request()->routeIs('counselor.validation') || request()->routeIs('counselor.validations') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                            Validations CAP PARCOURS
+                            Vérifier les expériences
                         </a>
                     </div>
                 @endif
@@ -108,21 +120,37 @@
                 @if($user?->hasRole('admin'))
                     <div>
                         <p class="px-3 mb-2 text-[11px] uppercase tracking-wider text-slate-400">Administration</p>
+                        <a href="{{ route('admin.dashboard') }}" class="nav-link {{ request()->routeIs('admin.dashboard') ? 'nav-link-active' : '' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
+                            Tableau de bord
+                        </a>
                         <a href="{{ route('admin.users') }}" class="nav-link {{ request()->routeIs('admin.users') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 21v-2a4 4 0 00-4-4H7a4 4 0 00-4 4v2M16 3.1a4 4 0 010 7.8M21 21v-2a4 4 0 00-3-3.9M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>
                             Utilisateurs
                         </a>
+                        <a href="{{ route('admin.establishments') }}" class="nav-link {{ request()->routeIs('admin.establishments') ? 'nav-link-active' : '' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6"/></svg>
+                            Établissements
+                        </a>
+                        <a href="{{ route('admin.formations') }}" class="nav-link {{ request()->routeIs('admin.formations') ? 'nav-link-active' : '' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5zM12 14l6.16-3.422A12.083 12.083 0 0121 12.5c0 3.866-4.03 7-9 7s-9-3.134-9-7c0-.538.214-1.055.84-1.922L12 14z"/></svg>
+                            Formations
+                        </a>
+                        <a href="{{ route('admin.careers') }}" class="nav-link {{ request()->routeIs('admin.careers') ? 'nav-link-active' : '' }}">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            Métiers
+                        </a>
                         <a href="{{ route('admin.resources') }}" class="nav-link {{ request()->routeIs('admin.resources') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 19.5A2.5 2.5 0 016.5 17H20M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z"/></svg>
-                            Ressources
+                            Ressources & opportunités
                         </a>
                         <a href="{{ route('admin.parent-links') }}" class="nav-link {{ request()->routeIs('admin.parent-links') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13.8 10.2a4 4 0 010 5.6l-2 2a4 4 0 11-5.6-5.6l1.1-1.1m4.9-.2a4 4 0 010-5.6l2-2a4 4 0 115.6 5.6l-1.1 1.1"/></svg>
-                            Liaisons parents
+                            Liaisons parents-élèves
                         </a>
                         <a href="{{ route('admin.assignments') }}" class="nav-link {{ request()->routeIs('admin.assignments') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 11h-6"/></svg>
-                            Affectations
+                            Affectations conseillers
                         </a>
                         <a href="{{ route('admin.audit') }}" class="nav-link {{ request()->routeIs('admin.audit') ? 'nav-link-active' : '' }}">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>

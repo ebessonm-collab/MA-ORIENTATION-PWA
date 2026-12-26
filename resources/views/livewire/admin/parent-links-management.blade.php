@@ -11,6 +11,16 @@
         <div class="flash-success">{{ session('success') }}</div>
     @endif
 
+    <div class="grid sm:grid-cols-2 gap-3 mb-5">
+        <input type="search" wire:model.live.debounce.300ms="search" placeholder="Rechercher un parent ou un élève" class="w-full">
+        <select wire:model.live="statusFilter">
+            <option value="">Tous les statuts</option>
+            <option value="en_attente">En attente</option>
+            <option value="validee">Validée</option>
+            <option value="refusee">Refusée</option>
+        </select>
+    </div>
+
     <div class="card overflow-x-auto">
         <table class="table-clean">
             <thead>

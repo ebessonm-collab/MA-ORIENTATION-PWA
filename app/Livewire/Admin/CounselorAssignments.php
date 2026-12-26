@@ -11,6 +11,8 @@ class CounselorAssignments extends Component
 {
     public $counselorId = '';
     public $studentId = '';
+    public $search = '';
+    public $statusFilter = '';
 
     public function assign()
     {
@@ -63,6 +65,15 @@ class CounselorAssignments extends Component
             ->join('users as c', 'counselor_assignments.counselor_id', '=', 'c.id')
             ->join('users as s', 'counselor_assignments.student_id', '=', 's.id')
             ->select('counselor_assignments.*', 'c.name as counselor_name', 's.name as student_name', 's.matricule')
+            ->when($this->search, function ($query) {
+                $search = '%'.$this->search.'%';
+                $query->where(function ($inner) use ($search) {
+                    $inner->where('c.name', 'like', $search)
+                        ->orWhere('s.name', 'like', $search)
+                        ->orWhere('s.matricule', 'like', $search);
+                });
+            })
+            ->when($this->statusFilter, fn ($query) => $query->where('counselor_assignments.status', $this->statusFilter))
             ->orderBy('counselor_assignments.created_at', 'desc')
             ->get();
 

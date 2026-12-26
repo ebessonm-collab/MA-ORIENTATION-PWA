@@ -36,6 +36,15 @@
         </form>
     </div>
 
+    <div class="grid sm:grid-cols-2 gap-3 mb-5">
+        <input type="search" wire:model.live.debounce.300ms="search" placeholder="Rechercher un conseiller ou un élève" class="w-full">
+        <select wire:model.live="statusFilter">
+            <option value="">Tous les statuts</option>
+            <option value="active">Active</option>
+            <option value="ended">Terminée</option>
+        </select>
+    </div>
+
     <div class="card overflow-hidden">
         <table class="table-clean">
             <thead>

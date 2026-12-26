@@ -29,4 +29,14 @@ class Experience extends Model
             ->withPivot('level')
             ->withTimestamps();
     }
+
+    public function statusLabel(): string
+    {
+        return \App\Services\StudentInsight::experienceStatusLabel($this->status);
+    }
+
+    public function statusBadgeClass(): string
+    {
+        return \App\Services\StudentInsight::experienceStatusClass($this->status);
+    }
 }
