@@ -2,13 +2,34 @@
 
 namespace App\Livewire\Student;
 
-use Livewire\Component;
 use App\Models\Resource;
+use Livewire\Component;
+use Livewire\WithPagination;
 
 class ResourcesBrowser extends Component
 {
+    use WithPagination;
+
     public $search = '';
     public $category = '';
+    public $type = '';
+
+    protected $paginationTheme = 'tailwind';
+
+    public function updatingSearch(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatingCategory(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatingType(): void
+    {
+        $this->resetPage();
+    }
 
     public function render()
     {
@@ -16,8 +37,8 @@ class ResourcesBrowser extends Component
 
         if ($this->search) {
             $query->where(function ($q) {
-                $q->where('title', 'like', '%' . $this->search . '%')
-                  ->orWhere('description', 'like', '%' . $this->search . '%');
+                $q->where('title', 'like', '%'.$this->search.'%')
+                    ->orWhere('description', 'like', '%'.$this->search.'%');
             });
         }
 
@@ -25,8 +46,18 @@ class ResourcesBrowser extends Component
             $query->where('category', $this->category);
         }
 
-        $resources = $query->latest()->get();
+        if ($this->type) {
+            $query->where('type', $this->type);
+        }
 
-        return view('livewire.student.resources-browser', compact('resources'));
+        $resources = $query->latest()->paginate(8);
+        $categories = Resource::query()
+            ->where('is_published', true)
+            ->whereNotNull('category')
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category');
+
+        return view('livewire.student.resources-browser', compact('resources', 'categories'));
     }
 }

@@ -4,7 +4,11 @@ namespace App\Livewire\Student;
 
 use Livewire\Component;
 use App\Models\AcademicResult;
+use App\Models\Career;
+use App\Models\Establishment;
+use App\Models\EstablishmentProgram;
 use App\Models\Experience;
+use App\Models\Resource;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
@@ -41,6 +45,11 @@ class Dashboard extends Component
             $evolution = round((float) $latestResult->average - (float) $previousResult->average, 2);
         }
 
+        $establishmentCount = Establishment::count();
+        $programCount = EstablishmentProgram::count();
+        $careerCount = Career::count();
+        $opportunityCount = Resource::where('is_published', true)->count();
+
         return view('livewire.student.dashboard', compact(
             'results',
             'experiences',
@@ -50,7 +59,11 @@ class Dashboard extends Component
             'experienceCount',
             'validatedExperiences',
             'skillsCount',
-            'evolution'
+            'evolution',
+            'establishmentCount',
+            'programCount',
+            'careerCount',
+            'opportunityCount'
         ));
     }
 }

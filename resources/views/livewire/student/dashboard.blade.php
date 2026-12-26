@@ -57,6 +57,32 @@
         </div>
     </section>
 
+    <section>
+        <h2 class="text-lg font-semibold text-navy mb-4">Explorer le catalogue Côte d'Ivoire</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            <a href="{{ route('student.establishments') }}" class="card p-5 hover:border-brand/40 transition">
+                <p class="text-sm text-slate-500">Établissements</p>
+                <p class="mt-1 text-2xl font-bold text-navy">{{ $establishmentCount }}</p>
+                <p class="text-xs text-slate-400 mt-1">Universités et grandes écoles</p>
+            </a>
+            <a href="{{ route('student.recommendations') }}" class="card p-5 hover:border-brand/40 transition">
+                <p class="text-sm text-slate-500">Formations</p>
+                <p class="mt-1 text-2xl font-bold text-navy">{{ $programCount }}</p>
+                <p class="text-xs text-slate-400 mt-1">Filières liées aux établissements</p>
+            </a>
+            <a href="{{ route('student.recommendations') }}" class="card p-5 hover:border-brand/40 transition">
+                <p class="text-sm text-slate-500">Métiers</p>
+                <p class="mt-1 text-2xl font-bold text-navy">{{ $careerCount }}</p>
+                <p class="text-xs text-slate-400 mt-1">Pistes professionnelles à explorer</p>
+            </a>
+            <a href="{{ route('student.resources') }}" class="card p-5 hover:border-brand/40 transition">
+                <p class="text-sm text-slate-500">Opportunités</p>
+                <p class="mt-1 text-2xl font-bold text-navy">{{ $opportunityCount }}</p>
+                <p class="text-xs text-slate-400 mt-1">Concours, bourses et ressources</p>
+            </a>
+        </div>
+    </section>
+
     <section class="grid lg:grid-cols-2 gap-6">
         <div class="card p-6">
             <div class="flex items-center justify-between mb-4">

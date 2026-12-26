@@ -58,6 +58,7 @@ Les seeders peuvent aussi être lancés un par un :
 php artisan db:seed --class=AcademicStructureSeeder
 php artisan db:seed --class=DemoDataSeeder
 php artisan db:seed --class=GamificationAndLocalDataSeeder
+php artisan db:seed --class=CoteIvoireCatalogSeeder
 ```
 
 ## Comptes de démonstration
@@ -75,9 +76,20 @@ La connexion accepte l’email ou le matricule.
 
 Après `git pull` et `npm run build`, ouvre `/` pour la landing page, puis `/login` pour tester les 4 rôles de démonstration.
 
+Pour mettre à jour le catalogue local après une fusion dans `main` :
+
+```bash
+git pull origin main
+php artisan migrate --seed
+npm run build
+```
+
+Les seeders sont idempotents : `php artisan db:seed` peut être relancé sans dupliquer les universités, formations, métiers ou opportunités.
+
 ## Modules
 
 - **Élève** : tableau de bord, saisie des résultats avec coefficients MENA (3ème → Terminale, séries A1/A2/C/D), CAP PARCOURS, progression, recommandations, quiz, établissements, ressources
+- **Catalogue Côte d’Ivoire** : universités publiques, grandes écoles, établissements privés reconnus, formations, métiers et opportunités d’orientation (concours, bourses, salons)
 - **Parent** : consultation des bulletins de l’enfant lié et alertes
 - **Conseiller** : validation / rejet des expériences CAP PARCOURS des élèves affectés
 - **Admin** : utilisateurs, ressources, liaisons parent–élève, affectations conseillers, journal d’audit

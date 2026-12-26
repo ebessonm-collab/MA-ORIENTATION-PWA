@@ -26,4 +26,28 @@ class Resource extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+    public function typeLabel(): string
+    {
+        return match ($this->type) {
+            'link' => 'Lien',
+            'article' => 'Article',
+            'document' => 'Document',
+            'video' => 'Vidéo',
+            default => ucfirst((string) $this->type),
+        };
+    }
+
+    public function categoryLabel(): string
+    {
+        return match ($this->category) {
+            'orientation' => 'Orientation',
+            'metier' => 'Métier',
+            'formation' => 'Formation',
+            'competence' => 'Compétence',
+            'opportunite' => 'Opportunité',
+            'autre' => 'Autre',
+            default => ucfirst((string) $this->category),
+        };
+    }
 }

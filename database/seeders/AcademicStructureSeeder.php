@@ -41,6 +41,10 @@ class AcademicStructureSeeder extends Seeder
             ['code' => 'A2',   'name' => 'Série A2', 'stream' => 'general'],
             ['code' => 'C',    'name' => 'Série C - Sciences Mathématiques', 'stream' => 'general'],
             ['code' => 'D',    'name' => 'Série D - Sciences de la Vie et de la Terre', 'stream' => 'general'],
+            ['code' => 'E',    'name' => 'Série E - Mathématiques et Technique', 'stream' => 'technique'],
+            ['code' => 'F',    'name' => 'Série F - Technique industrielle', 'stream' => 'technique'],
+            ['code' => 'G1',   'name' => 'Série G1 - Techniques administratives', 'stream' => 'technique'],
+            ['code' => 'G2',   'name' => 'Série G2 - Techniques quantitatives de gestion', 'stream' => 'technique'],
         ];
 
         foreach ($seriesData as $data) {
